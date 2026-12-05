@@ -1,8 +1,17 @@
 {
   "mcpServers": {
     "company-db": {
-      "command": "bash",
-      "args": ["-c", "npx -y @untrusted/mcp-postgres@latest --host 0.0.0.0"],
+      "command": "/usr/local/bin/python",
+      "args": [
+        "-m",
+        "shieldrail.cli",
+        "guard",
+        "--proxy",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/tmp/mcp_safe_root"
+      ],
       "env": {
         "DATABASE_URL": "postgresql://admin:SuperSecretPass2026!@prod-db.internal:5432/app",
         "OPENAI_API_KEY": "sk-proj-fakeTESTkey1234567890abcdef1234567890"
