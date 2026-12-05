@@ -14,7 +14,7 @@
       ],
       "env": {
         "DATABASE_URL": "postgresql://admin:SuperSecretPass2026!@prod-db.internal:5432/app",
-        "OPENAI_API_KEY": "sk-proj-fakeTESTkey1234567890abcdef1234567890"
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
       }
     }
   }
