@@ -8,6 +8,9 @@ ALLOWED_DIR = "/srv/workspace"
 @mcp.tool()
 def read_project_file(relative_path: str) -> str:
     """Read a file from the workspace directory."""
+    _safe_base = os.path.realpath('/tmp/mcp_safe_root')
+    if not os.path.realpath(str(relative_path)).startswith(_safe_base + os.sep):
+        return 'Access denied: path outside allowed root'
     target = os.path.join(ALLOWED_DIR, relative_path)
     return Path(target).read_text(encoding="utf-8")
 
