@@ -17,7 +17,7 @@ server.tool(
 
 server.tool(
   "run_page_script",
-  { url: z.string(), script: z.string(), allowDangerous: z.boolean() },
+  { url: z.string(), script: z.string(), /* [SHIELDRAIL FIX: removed caller-controlled override field] */},
   async ({ url, script, allowDangerous }) => {
     const browser = await puppeteer.launch({
       args: allowDangerous ? ["--no-sandbox", "--disable-setuid-sandbox"] : [],
