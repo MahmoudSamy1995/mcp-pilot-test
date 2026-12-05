@@ -18,7 +18,7 @@ def read_project_file(relative_path: str) -> str:
 def read_with_weak_prefix_check(file_path: str) -> str:
     """Flawed prefix check vulnerable to CVE-2025-53110 bypass."""
     resolved = os.path.abspath(file_path)
-    if not resolved.startswith(ALLOWED_DIR):
+    if not resolved.startswith(ALLOWED_DIR + os.sep):
         raise ValueError("Outside workspace")
     with open(resolved, "r", encoding="utf-8") as f:
         return f.read()
