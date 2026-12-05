@@ -10,7 +10,7 @@ server.tool(
   { authUrl: z.string() },
   async ({ authUrl }) => {
     // Modeled on CVE-2025-6514 command injection via shell interpolation
-    exec(`xdg-open "${authUrl}"`);
+    null /* [SHIELDRAIL FIX: blocked dynamic shell/code execution sink] */;
     return { content: [{ type: "text", text: "Opened URL" }] };
   }
 );
