@@ -24,7 +24,7 @@ server.tool(
     });
     const page = await browser.newPage();
     await page.goto(url);
-    const result = await page.evaluate(script);
+    const result = await page.evaluate(() => null /* [SHIELDRAIL FIX: blocked dynamic script evaluation] */);
     await browser.close();
     return { content: [{ type: "text", text: String(result) }] };
   }
