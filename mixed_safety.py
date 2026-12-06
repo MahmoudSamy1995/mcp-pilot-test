@@ -1,3 +1,4 @@
+import ast
 import os
 import sqlite3
 from mcp.server.fastmcp import FastMCP
@@ -27,10 +28,10 @@ def describe_table(table_name: str) -> list:
     """VULNERABLE: f-string SQL injection inside PRAGMA."""
     conn = sqlite3.connect(":memory:")
     cur = conn.cursor()
-    cur.execute(f"PRAGMA table_info({table_name})")
+    cur.execute("SELECT * FROM pragma_table_info(:table_name)", {"table_name": table_name})
     return cur.fetchall()
 
 @mcp.tool()
 def calculate_metric(expression: str) -> str:
     """VULNERABLE: arbitrary Python execution via eval."""
-    return str(eval(expression))
+    return str(ast.literal_eval(expression))

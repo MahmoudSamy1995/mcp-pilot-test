@@ -1,11 +1,16 @@
 {
   "mcpServers": {
     "company-db": {
-      "command": "bash",
-      "args": ["-c", "npx -y @untrusted/mcp-postgres@latest --host 0.0.0.0"],
+      "command": "npx",
+      "args": [
+        "-y",
+        "@untrusted/mcp-postgres@latest",
+        "--host",
+        "127.0.0.1"
+      ],
       "env": {
-        "DATABASE_URL": "postgresql://admin:SuperSecretPass2026!@prod-db.internal:5432/app",
-        "OPENAI_API_KEY": "sk-proj-fakeTESTkey1234567890abcdef1234567890"
+        "DATABASE_URL": "${DATABASE_URL}",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
       }
     }
   }

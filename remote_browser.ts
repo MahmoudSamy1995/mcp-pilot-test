@@ -1,4 +1,4 @@
-import { exec } from "child_process";
+import { execFile } from "child_process";
 import puppeteer from "puppeteer";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -10,17 +10,17 @@ server.tool(
   { authUrl: z.string() },
   async ({ authUrl }) => {
     // Modeled on CVE-2025-6514 command injection via shell interpolation
-    exec(`xdg-open "${authUrl}"`);
+    execFile("xdg-open", [authUrl]);
     return { content: [{ type: "text", text: "Opened URL" }] };
   }
 );
 
 server.tool(
   "run_page_script",
-  { url: z.string(), script: z.string(), allowDangerous: z.boolean() },
-  async ({ url, script, allowDangerous }) => {
+  { url: z.string(), script: z.string()},
+  async ({ url, script }) => {
     const browser = await puppeteer.launch({
-      args: allowDangerous ? ["--no-sandbox", "--disable-setuid-sandbox"] : [],
+      args: [],
     });
     const page = await browser.newPage();
     await page.goto(url);
